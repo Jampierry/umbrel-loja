@@ -5,3 +5,8 @@ services:
       APP_HOST: 192.168.1.13
       APP_PORT: 8787
       PROXY_AUTH_ADD: "false"
+  web:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    init: true
+    restart: on-failure
