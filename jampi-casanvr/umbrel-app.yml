@@ -2,7 +2,7 @@ manifestVersion: 1
 id: jampi-casanvr
 category: networking
 name: CasaNVR
-version: "1.0.0"
+version: "1.0.1"
 tagline: Atalho para o CasaNVR
 description: Abre o CasaNVR que ja roda neste servidor.
 developer: Jampierry
@@ -17,4 +17,4 @@ defaultUsername: ""
 defaultPassword: ""
 submitter: Jampierry
 submission: https://github.com/Jampierry/umbrel-loja
-icon: https://cdn.jsdelivr.net/gh/Jampierry/umbrel-loja@main/jampi-casanvr/icon.svg
+icon: https://cdn.jsdelivr.net/gh/Jampierry/umbrel-loja@main/jampi-casanvr/icon-v2.svg
