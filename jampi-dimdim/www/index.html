@@ -3,13 +3,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dimdim</title>
-<body style="font:16px/1.5 system-ui,sans-serif;background:#0d101b;color:#f2f4f6;padding:32px;text-align:center">
-<p id="msg">Abrindo o Dimdim…</p>
-<p><a id="go" style="color:#a9ccff;font-size:20px">Abrir o Dimdim</a></p>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#0d101b;color:#f2f4f6;padding:32px 20px;text-align:center;max-width:420px;margin:auto}
+input,button{font:inherit;width:100%;box-sizing:border-box;height:52px;border-radius:12px;border:0;padding:0 14px;margin-top:10px}
+input{background:#1d2233;color:#fff}button{background:#a9ccff;color:#0d101b;font-weight:700}button.link{background:none;color:#a9ccff}[hidden]{display:none}</style>
+<div id="ask" hidden>
+  <p>Escreva o nome deste Umbrel no Tailscale (termina em <b>.ts.net</b>). Só precisa fazer isso uma vez.</p>
+  <form id="f"><input id="host" placeholder="nome.xxxx.ts.net" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Salvar e abrir</button></form>
+  <p id="err" role="alert"></p>
+</div>
+<div id="go" hidden><p>Abrindo o Dimdim…</p><button id="open">Abrir o Dimdim</button><button class="link" id="change">Trocar endereço</button></div>
 <script>
-// O Dimdim é servido em HTTPS na porta 8443 do mesmo servidor (certificado vale só para o nome .ts.net).
-var url = 'https://' + location.hostname + ':8443/';
-document.getElementById('go').href = url;
-if (/\.ts\.net$/.test(location.hostname)) location.replace(url);
-else document.getElementById('msg').textContent = 'Você abriu o Umbrel por ' + location.hostname + '. Se o link abaixo der erro, abra o Umbrel pelo nome do Tailscale (termina em .ts.net).';
+// O Dimdim é servido em HTTPS na porta 8443; o certificado só vale para o nome .ts.net, guardado só neste aparelho.
+var KEY = 'dimdim-host', timer;
+var $ = function (id) { return document.getElementById(id); };
+var clean = function (v) { v = String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[:/].*$/, ''); return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.ts\.net$/.test(v) ? v : ''; };
+var open = function (h) { location.href = 'https://' + h + ':8443/'; };
+function show(h) {
+  $('ask').hidden = !!h; $('go').hidden = !h;
+  if (h) { $('open').onclick = function () { open(h); }; timer = setTimeout(function () { open(h); }, 1200); }
+}
+$('change').onclick = function () { clearTimeout(timer); $('host').value = localStorage.getItem(KEY) || ''; localStorage.removeItem(KEY); show(''); };
+$('f').onsubmit = function (e) {
+  e.preventDefault(); var h = clean($('host').value);
+  if (!h) { $('err').textContent = 'Digite o nome completo, terminado em .ts.net'; return; }
+  localStorage.setItem(KEY, h); show(h); clearTimeout(timer); open(h);
+};
+show(clean(location.hostname) || clean(localStorage.getItem(KEY)));
 </script>
