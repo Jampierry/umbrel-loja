@@ -2,7 +2,7 @@ manifestVersion: 1
 id: jampi-dimdim
 category: finance
 name: Dimdim
-version: "1.0.1"
+version: "1.0.2"
 tagline: Atalho para o Dimdim
 description: Abre o Dimdim que ja roda neste servidor.
 developer: Jampierry

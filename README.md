@@ -6,7 +6,7 @@ Loja comunitária do Umbrel com **atalhos** para apps que já rodam no servidor.
 |---|---|---|
 | CasaNVR | 8787 | 8788 |
 | Meu Treino | 8093 | 18092 |
-| Dimdim | 8095 | 18094 |
+| Dimdim | 8443 (HTTPS, Tailscale) | 18094 |
 
 Para usar: no Umbrel, App Store → ⋮ → Community App Stores → adicione `https://github.com/Jampierry/umbrel-loja`.
 

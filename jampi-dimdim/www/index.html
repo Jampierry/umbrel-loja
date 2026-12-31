@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimdim</title>
+<body style="font:16px/1.5 system-ui,sans-serif;background:#0d101b;color:#f2f4f6;padding:32px;text-align:center">
+<p id="msg">Abrindo o Dimdim…</p>
+<p><a id="go" style="color:#a9ccff;font-size:20px">Abrir o Dimdim</a></p>
+<script>
+// O Dimdim é servido em HTTPS na porta 8443 do mesmo servidor (certificado vale só para o nome .ts.net).
+var url = 'https://' + location.hostname + ':8443/';
+document.getElementById('go').href = url;
+if (/\.ts\.net$/.test(location.hostname)) location.replace(url);
+else document.getElementById('msg').textContent = 'Você abriu o Umbrel por ' + location.hostname + '. Se o link abaixo der erro, abra o Umbrel pelo nome do Tailscale (termina em .ts.net).';
+</script>
