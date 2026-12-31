@@ -1,0 +1,20 @@
+manifestVersion: 1
+id: jampi-meutreino
+category: social
+name: Meu Treino
+version: "1.0.0"
+tagline: Atalho para o Meu Treino
+description: Abre o Meu Treino que ja roda neste servidor.
+developer: Jampierry
+website: https://github.com/Jampierry/umbrel-loja
+repo: https://github.com/Jampierry/umbrel-loja
+support: https://github.com/Jampierry/umbrel-loja
+dependencies: []
+port: 8092
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Jampierry
+submission: https://github.com/Jampierry/umbrel-loja
+icon: https://cdn.jsdelivr.net/gh/Jampierry/umbrel-loja@main/jampi-meutreino/icon.svg
