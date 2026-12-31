@@ -5,8 +5,8 @@ Loja comunitária do Umbrel com **atalhos** para apps que já rodam no servidor.
 | Atalho | Porta do app | Porta do atalho |
 |---|---|---|
 | CasaNVR | 8787 | 8788 |
-| Meu Treino | 8093 | 8092 |
-| Dimdim | 8095 | 8094 |
+| Meu Treino | 8093 | 18092 |
+| Dimdim | 8095 | 18094 |
 
 Para usar: no Umbrel, App Store → ⋮ → Community App Stores → adicione `https://github.com/Jampierry/umbrel-loja`.
 

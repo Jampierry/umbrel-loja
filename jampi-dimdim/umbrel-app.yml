@@ -2,7 +2,7 @@ manifestVersion: 1
 id: jampi-dimdim
 category: finance
 name: Dimdim
-version: "1.0.0"
+version: "1.0.1"
 tagline: Atalho para o Dimdim
 description: Abre o Dimdim que ja roda neste servidor.
 developer: Jampierry
@@ -10,7 +10,7 @@ website: https://github.com/Jampierry/umbrel-loja
 repo: https://github.com/Jampierry/umbrel-loja
 support: https://github.com/Jampierry/umbrel-loja
 dependencies: []
-port: 8094
+port: 18094
 gallery: []
 path: ""
 defaultUsername: ""
