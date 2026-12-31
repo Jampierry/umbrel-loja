@@ -2,7 +2,7 @@ manifestVersion: 1
 id: jampi-meutreino
 category: social
 name: Meu Treino
-version: "1.0.1"
+version: "1.0.2"
 tagline: Atalho para o Meu Treino
 description: Abre o Meu Treino que ja roda neste servidor.
 developer: Jampierry
